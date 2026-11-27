@@ -1,0 +1,91 @@
+application_id,candidate_id,candidate_country,target_country,cross_border,role_family,seniority,application_method,prep_time_minutes,turnaround_days,jd_keyword_match_pct,factual_error_flag,interview_invited
+APP-001,CAND-01,Germany,EU-Remote,Yes,Product Management,Mid-Level,Generic Master CV,13,1,38,0,0
+APP-002,CAND-01,Germany,Germany,No,Product Management,Mid-Level,Generic Master CV,19,1,48,0,0
+APP-003,CAND-01,Germany,EU-Remote,Yes,Product Management,Mid-Level,Unverified Generic AI,12,1,74,1,0
+APP-004,CAND-01,Germany,Germany,No,Product Management,Mid-Level,Unverified Generic AI,28,2,82,1,0
+APP-005,CAND-01,Germany,Germany,No,Product Management,Mid-Level,Generic Master CV,18,1,43,0,0
+APP-006,CAND-02,Poland,EU-Remote,Yes,LiveOps & Monetization,Senior,Unverified Generic AI,20,2,87,0,0
+APP-007,CAND-02,Poland,Germany,Yes,LiveOps & Monetization,Senior,Unverified Generic AI,20,2,72,1,0
+APP-008,CAND-02,Poland,Germany,Yes,LiveOps & Monetization,Senior,Generic Master CV,16,2,56,0,0
+APP-009,CAND-02,Poland,EU-Remote,Yes,LiveOps & Monetization,Senior,Manual Coach-Tailored,165,5,87,0,0
+APP-010,CAND-02,Poland,Germany,Yes,LiveOps & Monetization,Senior,Manual Coach-Tailored,64,6,85,0,0
+APP-011,CAND-03,Germany,EU-Remote,Yes,Game Design,Lead / Head,Unverified Generic AI,21,1,75,0,0
+APP-012,CAND-03,Germany,Germany,No,Game Design,Lead / Head,Manual Coach-Tailored,85,5,82,0,1
+APP-013,CAND-03,Germany,EU-Remote,Yes,Game Design,Lead / Head,Unverified Generic AI,24,3,78,1,0
+APP-014,CAND-03,Germany,EU-Remote,Yes,Game Design,Lead / Head,Unverified Generic AI,12,1,77,0,1
+APP-015,CAND-03,Germany,Germany,No,Game Design,Lead / Head,Manual Coach-Tailored,96,4,79,0,1
+APP-016,CAND-04,Poland,EU-Remote,Yes,Engineering (Unity/Backend),Senior,Unverified Generic AI,17,2,73,0,0
+APP-017,CAND-04,Poland,Poland,No,Engineering (Unity/Backend),Senior,Generic Master CV,22,2,33,0,0
+APP-018,CAND-04,Poland,Germany,Yes,Engineering (Unity/Backend),Senior,Generic Master CV,14,2,37,0,0
+APP-019,CAND-04,Poland,Germany,Yes,Engineering (Unity/Backend),Senior,Unverified Generic AI,12,2,87,0,1
+APP-020,CAND-04,Poland,Germany,Yes,Engineering (Unity/Backend),Senior,Unverified Generic AI,25,1,75,1,0
+APP-021,CAND-05,Poland,EU-Remote,Yes,UA & Data Analytics,Lead / Head,Unverified Generic AI,28,2,74,0,0
+APP-022,CAND-05,Poland,Poland,No,UA & Data Analytics,Lead / Head,Manual Coach-Tailored,79,6,74,0,1
+APP-023,CAND-05,Poland,Germany,Yes,UA & Data Analytics,Lead / Head,Generic Master CV,14,1,32,0,0
+APP-024,CAND-05,Poland,Poland,No,UA & Data Analytics,Lead / Head,Generic Master CV,17,1,39,0,0
+APP-025,CAND-05,Poland,Germany,Yes,UA & Data Analytics,Lead / Head,Manual Coach-Tailored,92,4,87,0,1
+APP-026,CAND-06,Germany,EU-Remote,Yes,Art & UI/UX,Senior,Generic Master CV,15,1,43,0,1
+APP-027,CAND-06,Germany,EU-Remote,Yes,Art & UI/UX,Senior,Unverified Generic AI,29,2,78,0,0
+APP-028,CAND-06,Germany,Germany,No,Art & UI/UX,Senior,Generic Master CV,11,2,37,0,0
+APP-029,CAND-06,Germany,Poland,Yes,Art & UI/UX,Senior,Manual Coach-Tailored,62,5,87,0,1
+APP-030,CAND-06,Germany,Germany,No,Art & UI/UX,Senior,Unverified Generic AI,12,2,73,1,0
+APP-031,CAND-07,Poland,Poland,No,Product Management,Senior,Manual Coach-Tailored,100,3,85,0,1
+APP-032,CAND-07,Poland,Germany,Yes,Product Management,Senior,Generic Master CV,20,1,48,0,0
+APP-033,CAND-07,Poland,Poland,No,Product Management,Senior,Unverified Generic AI,22,2,82,1,1
+APP-034,CAND-07,Poland,EU-Remote,Yes,Product Management,Senior,Generic Master CV,16,1,41,0,0
+APP-035,CAND-07,Poland,Germany,Yes,Product Management,Senior,Generic Master CV,19,2,46,0,0
+APP-036,CAND-08,Poland,Poland,No,LiveOps & Monetization,Senior,Unverified Generic AI,16,1,83,0,1
+APP-037,CAND-08,Poland,Germany,Yes,LiveOps & Monetization,Senior,Manual Coach-Tailored,111,3,78,0,0
+APP-038,CAND-08,Poland,Germany,Yes,LiveOps & Monetization,Senior,Generic Master CV,20,1,47,0,0
+APP-039,CAND-08,Poland,Poland,No,LiveOps & Monetization,Senior,Manual Coach-Tailored,66,5,84,0,1
+APP-040,CAND-08,Poland,EU-Remote,Yes,LiveOps & Monetization,Senior,Generic Master CV,11,1,48,0,0
+APP-041,CAND-09,Poland,EU-Remote,Yes,Game Design,Senior,Generic Master CV,18,1,43,0,0
+APP-042,CAND-09,Poland,Poland,No,Game Design,Senior,Manual Coach-Tailored,84,4,84,0,0
+APP-043,CAND-09,Poland,Poland,No,Game Design,Senior,Unverified Generic AI,15,2,82,0,0
+APP-044,CAND-09,Poland,EU-Remote,Yes,Game Design,Senior,Generic Master CV,14,1,42,0,0
+APP-045,CAND-09,Poland,Germany,Yes,Game Design,Senior,Generic Master CV,17,1,55,0,0
+APP-046,CAND-10,Germany,Germany,No,Engineering (Unity/Backend),Lead / Head,Manual Coach-Tailored,81,6,91,0,0
+APP-047,CAND-10,Germany,Poland,Yes,Engineering (Unity/Backend),Lead / Head,Generic Master CV,18,1,41,0,0
+APP-048,CAND-10,Germany,EU-Remote,Yes,Engineering (Unity/Backend),Lead / Head,Unverified Generic AI,19,2,67,1,0
+APP-049,CAND-10,Germany,Poland,Yes,Engineering (Unity/Backend),Lead / Head,Manual Coach-Tailored,81,5,82,0,0
+APP-050,CAND-10,Germany,Germany,No,Engineering (Unity/Backend),Lead / Head,Generic Master CV,13,1,42,0,0
+APP-051,CAND-11,Germany,Germany,No,UA & Data Analytics,Lead / Head,Manual Coach-Tailored,82,6,82,0,0
+APP-052,CAND-11,Germany,EU-Remote,Yes,UA & Data Analytics,Lead / Head,Manual Coach-Tailored,69,6,74,0,0
+APP-053,CAND-11,Germany,Germany,No,UA & Data Analytics,Lead / Head,Manual Coach-Tailored,74,4,92,0,1
+APP-054,CAND-11,Germany,Germany,No,UA & Data Analytics,Lead / Head,Unverified Generic AI,15,2,80,0,1
+APP-055,CAND-11,Germany,EU-Remote,Yes,UA & Data Analytics,Lead / Head,Generic Master CV,12,1,42,0,1
+APP-056,CAND-12,Germany,EU-Remote,Yes,Art & UI/UX,Mid-Level,Generic Master CV,16,2,58,0,0
+APP-057,CAND-12,Germany,EU-Remote,Yes,Art & UI/UX,Mid-Level,Manual Coach-Tailored,88,5,84,0,0
+APP-058,CAND-12,Germany,Germany,No,Art & UI/UX,Mid-Level,Generic Master CV,14,1,49,0,0
+APP-059,CAND-12,Germany,Germany,No,Art & UI/UX,Mid-Level,Manual Coach-Tailored,98,3,87,0,0
+APP-060,CAND-12,Germany,Germany,No,Art & UI/UX,Mid-Level,Manual Coach-Tailored,60,5,87,0,0
+APP-061,CAND-13,Germany,Germany,No,Product Management,Mid-Level,Unverified Generic AI,32,2,88,0,0
+APP-062,CAND-13,Germany,Poland,Yes,Product Management,Mid-Level,Manual Coach-Tailored,67,6,83,0,0
+APP-063,CAND-13,Germany,EU-Remote,Yes,Product Management,Mid-Level,Generic Master CV,13,1,53,0,0
+APP-064,CAND-13,Germany,EU-Remote,Yes,Product Management,Mid-Level,Generic Master CV,17,2,45,0,1
+APP-065,CAND-13,Germany,Germany,No,Product Management,Mid-Level,Manual Coach-Tailored,89,4,77,1,0
+APP-066,CAND-14,Poland,Germany,Yes,LiveOps & Monetization,Senior,Unverified Generic AI,15,1,71,1,0
+APP-067,CAND-14,Poland,Germany,Yes,LiveOps & Monetization,Senior,Generic Master CV,15,1,43,0,0
+APP-068,CAND-14,Poland,Poland,No,LiveOps & Monetization,Senior,Generic Master CV,17,1,41,0,0
+APP-069,CAND-14,Poland,Poland,No,LiveOps & Monetization,Senior,Generic Master CV,18,1,42,0,0
+APP-070,CAND-14,Poland,Germany,Yes,LiveOps & Monetization,Senior,Generic Master CV,13,1,48,0,0
+APP-071,CAND-15,Germany,Poland,Yes,Game Design,Senior,Generic Master CV,13,2,51,0,0
+APP-072,CAND-15,Germany,Poland,Yes,Game Design,Senior,Generic Master CV,17,1,46,0,0
+APP-073,CAND-15,Germany,Germany,No,Game Design,Senior,Manual Coach-Tailored,82,3,84,0,0
+APP-074,CAND-15,Germany,Germany,No,Game Design,Senior,Generic Master CV,16,2,39,0,0
+APP-075,CAND-15,Germany,Germany,No,Game Design,Senior,Generic Master CV,16,1,43,0,0
+APP-076,CAND-16,Poland,EU-Remote,Yes,Engineering (Unity/Backend),Mid-Level,Unverified Generic AI,17,2,87,1,0
+APP-077,CAND-16,Poland,EU-Remote,Yes,Engineering (Unity/Backend),Mid-Level,Unverified Generic AI,21,2,75,0,0
+APP-078,CAND-16,Poland,Germany,Yes,Engineering (Unity/Backend),Mid-Level,Manual Coach-Tailored,71,6,85,0,0
+APP-079,CAND-16,Poland,EU-Remote,Yes,Engineering (Unity/Backend),Mid-Level,Generic Master CV,21,1,53,0,0
+APP-080,CAND-16,Poland,EU-Remote,Yes,Engineering (Unity/Backend),Mid-Level,Generic Master CV,22,2,36,0,0
+APP-081,CAND-17,Germany,Germany,No,UA & Data Analytics,Mid-Level,Manual Coach-Tailored,118,4,86,0,1
+APP-082,CAND-17,Germany,EU-Remote,Yes,UA & Data Analytics,Mid-Level,Generic Master CV,9,2,51,0,0
+APP-083,CAND-17,Germany,EU-Remote,Yes,UA & Data Analytics,Mid-Level,Generic Master CV,16,2,36,0,0
+APP-084,CAND-17,Germany,EU-Remote,Yes,UA & Data Analytics,Mid-Level,Generic Master CV,15,1,43,0,0
+APP-085,CAND-17,Germany,EU-Remote,Yes,UA & Data Analytics,Mid-Level,Generic Master CV,12,1,41,0,0
+APP-086,CAND-18,Germany,Germany,No,Art & UI/UX,Lead / Head,Generic Master CV,9,2,41,0,1
+APP-087,CAND-18,Germany,Poland,Yes,Art & UI/UX,Lead / Head,Unverified Generic AI,22,1,75,1,0
+APP-088,CAND-18,Germany,Poland,Yes,Art & UI/UX,Lead / Head,Manual Coach-Tailored,75,4,79,0,0
+APP-089,CAND-18,Germany,EU-Remote,Yes,Art & UI/UX,Lead / Head,Manual Coach-Tailored,72,4,83,0,1
+APP-090,CAND-18,Germany,Poland,Yes,Art & UI/UX,Lead / Head,Manual Coach-Tailored,84,3,87,0,0

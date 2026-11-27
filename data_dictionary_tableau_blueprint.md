@@ -25,14 +25,3 @@
 | `turnaround_days` | Float | Elapsed days from receiving the JD to delivering the final `.docx` package. |
 | `factual_errors_flagged` | Integer | Hallucinated tools, inflated metrics, or unverified claims caught during coach QA. |
 | `interview_invited` | String | Whether the application resulted in a recruiter/hiring manager interview (`Yes`/`No`). |
-
-## 3. Recommended Tableau Dashboard Views (5–6 Tiles for Chleo)
-
-Import `mobile_games_outplacement_synthetic.csv` directly into **Tableau Desktop / Tableau Public** (`Connect → Text File`) to build a 1-screen executive dashboard:
-
-1. **KPI Banner (Top Row):** Total Applications (`90`), Cross-Border Applications (`% where candidate_country != target_country`), Avg Prior CVs per Candidate (`~3.9`), Avg Manual Tailoring Time (`~84 min`).
-2. **The Core Trade-Off — Quality vs. Time (Grouped Bar / Scatter):** `tailoring_approach` vs. `AVG(coach_prep_minutes)` and `AVG(jd_skill_match_pct)`. *Story:* Manual tailoring delivers 83% skill match vs. 34% for Generic CVs—but consumes 85+ minutes and 4.6 days per application.
-3. **Why Tailoring Pays Off (Bar Chart):** Interview Conversion Rate (`% Yes` of `interview_invited`) by `tailoring_approach`. *Story:* Manual tailoring converts at ~37% vs. ~10% for generic CVs (nearly 4x higher).
-4. **Validating Chleo's Fear — "Black-Box" AI Errors (Highlight Bar — Coral):** `% of Applications with factual_errors_flagged > 0` by `tailoring_approach`. *Story:* Unverified generic AI produces factual errors in **48%** of drafts—justifying why RAG grounded in verified prior CVs + human review is essential.
-5. **Cross-Border Corridor (Stacked Bar or Map):** `candidate_country` broken down by `target_country` / `target_city`. *Story:* Shows active DE ↔ PL and wider EU English-language hiring hubs.
-6. **Where Coach Time Goes (Horizontal Bar):** `SUM(coach_prep_minutes)` or `AVG(prior_cv_versions)` by `role_family`. *Story:* Highlights `Product & LiveOps`, `Game Design & Economy`, and `Engineering (Unity/C#)` as the highest-effort niches to target first in a pilot.
