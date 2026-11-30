@@ -1,0 +1,308 @@
+{
+  "name": "BridgeStep — Evidence-Grounded CV Tailoring POC (Round 1)",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1Ry1FbtlPEN1hfGslxXt9hAIYOpnbU6VbuAHwd_3BaOI/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Applications_Queue",
+          "mode": "name"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "id": "5fc25fab-ba97-4eaf-9a08-53cb9f35a33e",
+      "name": "When New JD Added",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        32,
+        368
+      ],
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "xSCsKPsSWPYhxiSB",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1Ry1FbtlPEN1hfGslxXt9hAIYOpnbU6VbuAHwd_3BaOI/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "CV_Archive",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "3b097b15-a76c-49c5-b753-72c0b3b1505a",
+      "name": "Get Verified CV Facts",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        272,
+        368
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ADmOWLqww3gKqQj5",
+          "name": "Google Sheets account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Bundle the incoming Job Description with all retrieved Verified CV Facts\n// Solves n8n fan-out so OpenAI receives ONE consolidated, grounded prompt per JD.\n\nconst jdItem = $('When New JD Added').first().json;\nconst factItems = $input.all().map(item => item.json).filter(f => f && f.fact_id);\n\nif (!jdItem || !jdItem.job_description) {\n  throw new Error('Missing Job Description in trigger row. Check Applications_Queue columns.');\n}\n\nif (factItems.length === 0) {\n  return [{\n    json: {\n      jd_id: jdItem.jd_id || 'UNKNOWN',\n      candidate_id: jdItem.candidate_id || 'UNKNOWN',\n      candidate_name: 'Unknown Candidate',\n      company_name: jdItem.company_name || '',\n      role_title: jdItem.role_title || '',\n      error_flag: true,\n      error_message: `No verified CV facts found in CV_Archive for candidate_id=${jdItem.candidate_id}. Coach action required.`\n    }\n  }];\n}\n\nconst candidateName = factItems[0].candidate_name || jdItem.candidate_id;\nconst candidateLocation = factItems[0].candidate_location || 'EU';\n\nconst formattedFacts = factItems.map(f => {\n  return `[${f.fact_id} | ${f.source_cv_version}] (${f.section} — ${f.company_or_context}, ${f.timeframe}): ${f.verified_fact_text}`;\n}).join('\\n');\n\nconst userPrompt = `TARGET ROLE: ${jdItem.role_title}\nTARGET COMPANY: ${jdItem.company_name}\nLOCATION: ${jdItem.location_type} (${jdItem.target_country})\nSTUDIO SEGMENT: ${jdItem.studio_segment}\n\nJOB DESCRIPTION:\n${jdItem.job_description}\n\n---\nVERIFIED CANDIDATE FACT ARCHIVE (Candidate: ${candidateName}, ${candidateLocation}):\n${formattedFacts}\n\n---\nINSTRUCTIONS:\nReturn ONLY valid JSON with these exact keys:\n{\n  \"tailored_summary\": \"2-3 sentence executive summary grounded ONLY in the verified facts above, ending with fact citations like [LM-01 | CV-LM-04_Leadership].\",\n  \"tailored_bullets\": [\n    \"6-8 high-impact CV bullet points tailored to the JD, each ending with its exact citation [FACT_ID | SOURCE_CV_VERSION].\"\n  ],\n  \"matched_skills\": [\"List of skills explicitly supported by the verified facts\"],\n  \"evidence_citations\": [\"Deduplicated list of cited [FACT_ID | SOURCE_CV_VERSION] tags used\"],\n  \"identified_gaps\": [\n    \"Explicit list of JD requirements NOT supported by the verified facts (do NOT invent or embellish experience to cover these)\"\n  ],\n  \"grounding_check\": \"Short note confirming zero unverified claims were added.\"\n}`;\n\nreturn [{\n  json: {\n    jd_id: jdItem.jd_id,\n    candidate_id: jdItem.candidate_id,\n    candidate_name: candidateName,\n    company_name: jdItem.company_name,\n    role_title: jdItem.role_title,\n    fact_count: factItems.length,\n    error_flag: false,\n    user_prompt: userPrompt\n  }\n}];\n"
+      },
+      "id": "e7f1f568-934e-4ebf-8fec-de6a1137e264",
+      "name": "Bundle Facts & Guardrails",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        512,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "You are BridgeStep's Evidence-Grounded CV Tailoring Assistant for career coaches supporting mobile games professionals in Germany and Poland. STRICT TRANSPARENCY & ANTI-HALLUCINATION RULES:\n1. Use ONLY facts, metrics, employers, tools, and languages explicitly present in the VERIFIED CANDIDATE FACT ARCHIVE.\n2. NEVER invent, exaggerate, or infer unstated experience, tools, certifications, or languages.\n3. Every tailored bullet point and summary MUST cite its exact source tag(s) in the format [FACT_ID | SOURCE_CV_VERSION].\n4. If the Job Description asks for skills or experience missing from the archive, DO NOT fake them — list them transparently under identified_gaps so the career coach can address them honestly with the candidate.\n5. Output valid JSON only, matching the exact schema requested by the user.",
+              "role": "system"
+            },
+            {
+              "content": "={{ $json.user_prompt }}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {
+          "maxTokens": 1200,
+          "temperature": 0.2
+        }
+      },
+      "id": "3869d185-d3c0-46d7-ac64-ccc2ea07edb7",
+      "name": "Draft Grounded CV (OpenAI)",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        704,
+        368
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "nzQLJ8wkzvEzlLtO",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Safely parse OpenAI JSON output and format for Career Coach human-in-the-loop review\nconst meta = $('Bundle Facts & Guardrails').first().json;\nconst rawResponse = $input.first().json;\n\n// Extract content text from @n8n/n8n-nodes-langchain.openAi response structure\nlet contentText = '';\nif (rawResponse?.message?.content) {\n  contentText = typeof rawResponse.message.content === 'string'\n    ? rawResponse.message.content\n    : JSON.stringify(rawResponse.message.content);\n} else if (rawResponse?.choices?.[0]?.message?.content) {\n  contentText = rawResponse.choices[0].message.content;\n} else if (typeof rawResponse?.text === 'string') {\n  contentText = rawResponse.text;\n} else {\n  contentText = JSON.stringify(rawResponse);\n}\n\n// Strip markdown code fences if present\ncontentText = contentText.replace(/^```json\\s*/i, '').replace(/^```\\s*/i, '').replace(/\\s*```$/i, '').trim();\n\nlet parsed;\ntry {\n  parsed = JSON.parse(contentText);\n} catch (err) {\n  return [{\n    json: {\n      jd_id: meta.jd_id,\n      status: 'Parse Error — Manual Review',\n      tailored_cv_draft: `[ERROR] AI output could not be parsed cleanly. Raw output preserved for coach:\\n\\n${contentText}`,\n      evidence_citations: 'NONE (Parse Error)',\n      identified_gaps: 'Manual coach review required.',\n      coach_review_status: 'Needs Coach Review (Error)'\n    }\n  }];\n}\n\nconst bullets = Array.isArray(parsed.tailored_bullets)\n  ? parsed.tailored_bullets.map(b => `• ${b}`).join('\\n')\n  : '';\n\nconst skills = Array.isArray(parsed.matched_skills)\n  ? parsed.matched_skills.join(', ')\n  : '';\n\nconst formattedDraft = [\n  `TAILORED CV DRAFT — ${meta.candidate_name} (${meta.candidate_id})`,\n  `Target: ${meta.role_title} @ ${meta.company_name}`,\n  ``,\n  `PROFESSIONAL SUMMARY`,\n  parsed.tailored_summary || '',\n  ``,\n  `SELECTED EXPERIENCE & ACHIEVEMENTS (EVIDENCE-GROUNDED)`,\n  bullets,\n  ``,\n  `MATCHED CORE SKILLS`,\n  skills,\n  ``,\n  `GROUNDING NOTE: ${parsed.grounding_check || 'Verified against candidate CV archive.'}`,\n  `[HUMAN-IN-THE-LOOP NOTICE: Draft generated for BridgeStep coach review. Do not send to employer without coach & candidate sign-off.]`\n].join('\\n');\n\nconst citationsStr = Array.isArray(parsed.evidence_citations)\n  ? parsed.evidence_citations.join('; ')\n  : String(parsed.evidence_citations || '');\n\nconst gapsStr = Array.isArray(parsed.identified_gaps)\n  ? parsed.identified_gaps.map(g => `- ${g}`).join('\\n')\n  : String(parsed.identified_gaps || 'None identified');\n\nreturn [{\n  json: {\n    jd_id: meta.jd_id,\n    status: 'Draft Ready',\n    tailored_cv_draft: formattedDraft,\n    evidence_citations: citationsStr,\n    identified_gaps: gapsStr,\n    coach_review_status: 'Needs Coach Review'\n  }\n}];\n"
+      },
+      "id": "732686e9-609b-46eb-9c42-383af3b65545",
+      "name": "Parse & Validate Draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1024,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/spreadsheets/d/1Ry1FbtlPEN1hfGslxXt9hAIYOpnbU6VbuAHwd_3BaOI/edit?gid=0#gid=0",
+          "__regex": "https:\\/\\/(?:drive|docs)\\.google\\.com(?:\\/.*|)\\/d\\/([0-9a-zA-Z\\-_]+)(?:\\/.*|)"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Applications_Queue",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "jd_id": "={{ $json.jd_id }}",
+            "status": "={{ $json.status }}",
+            "tailored_cv_draft": "={{ $json.tailored_cv_draft }}",
+            "evidence_citations": "={{ $json.evidence_citations }}",
+            "identified_gaps": "={{ $json.identified_gaps }}",
+            "coach_review_status": "={{ $json.coach_review_status }}"
+          },
+          "matchingColumns": [
+            "jd_id"
+          ],
+          "schema": [
+            {
+              "id": "jd_id",
+              "displayName": "jd_id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "tailored_cv_draft",
+              "displayName": "tailored_cv_draft",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "evidence_citations",
+              "displayName": "evidence_citations",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "identified_gaps",
+              "displayName": "identified_gaps",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "coach_review_status",
+              "displayName": "coach_review_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1d40c743-2917-4ff0-baaf-92ec47f552e1",
+      "name": "Save Draft for Coach Review",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1280,
+        368
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ADmOWLqww3gKqQj5",
+          "name": "Google Sheets account 4"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When New JD Added": {
+      "main": [
+        [
+          {
+            "node": "Get Verified CV Facts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Verified CV Facts": {
+      "main": [
+        [
+          {
+            "node": "Bundle Facts & Guardrails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bundle Facts & Guardrails": {
+      "main": [
+        [
+          {
+            "node": "Draft Grounded CV (OpenAI)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft Grounded CV (OpenAI)": {
+      "main": [
+        [
+          {
+            "node": "Parse & Validate Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse & Validate Draft": {
+      "main": [
+        [
+          {
+            "node": "Save Draft for Coach Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "68cef660-46ec-4ace-837c-59bb4dd59634",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "49b42c0051ee1c04693c425c4d57eeb1072531f55d1515f0d9aeb5a5977f030a"
+  },
+  "id": "N1D1tnoP8ONw3Omv",
+  "tags": []
+}
