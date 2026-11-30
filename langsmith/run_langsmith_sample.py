@@ -368,10 +368,9 @@ def write_outputs(results: list[dict[str, Any]], project_name: str) -> None:
             "",
             "## 4. LangSmith Dashboard Screenshots",
             "",
-            "*(Drop 1–2 screenshots from your LangSmith project into `langsmith/screenshots/` before submission)*",
+            "![LangSmith Trace List](screenshots/langsmith_runs.png)",
             "",
-            "* **10-Run Trace List (Latency & Cost):** `![LangSmith Trace List](screenshots/langsmith_runs.png)`",
-            "* **Single Trace Drill-Down (Input Facts → Cited Output):** `![LangSmith Trace Detail](screenshots/langsmith_trace_detail.png)`",
+            "![LangSmith Trace Detail](screenshots/langsmith_trace_detail.png)",
         ]
     )
 

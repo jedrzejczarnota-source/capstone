@@ -41,7 +41,7 @@ capstone-round1/
 ├── n8n/
 │   ├── workflow.json                             # Req 5: Importable 6-node n8n POC workflow
 │   ├── workflow_documentation.md                 # Req 5: Node breakdown, guardrails & setup guide
-│   └── screenshots/                              # Execution & Google Sheets output screenshots
+│   └── screenshots/                              # Workflow execution screenshot
 ├── langsmith/
 │   ├── run_langsmith_sample.py                   # Req 6: 10-run LangSmith traced benchmark script
 │   ├── langsmith_sample_results.csv              # Per-JD latency, tokens, cost & gap counts
@@ -77,8 +77,11 @@ capstone-round1/
 
 ### 1. Run the LangSmith 10-Trace Monitoring Sample
 ```bash
-# Install dependencies
-pip install -r requirements.txt
+# Activate the Python environment used by the project
+conda activate bootcamp-env
+
+# Install dependencies into that same environment
+python -m pip install -r requirements.txt
 
 # Configure API keys locally (never commit .env)
 cp .env.example .env

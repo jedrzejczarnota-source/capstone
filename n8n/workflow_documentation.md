@@ -82,12 +82,9 @@ This Proof of Concept demonstrates to Chleo (CEO) that AI does **not** have to o
 
 ---
 
-## 6. Demo Evidence (Screenshots)
+## 6. Demo Evidence
 
-*(Add your two screenshots inside `n8n/screenshots/` and link them below before submission)*
-
-* **Successful n8n Execution Canvas:** `![n8n Workflow Execution](screenshots/n8n_execution.png)`
-* **Google Sheets Coach Review Output:** No screenshot was included in the supplied files.
+![n8n Workflow Execution](screenshots/n8n_execution.png)
 
 ---
 

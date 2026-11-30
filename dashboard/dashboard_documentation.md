@@ -40,6 +40,4 @@ The dashboard is designed as a **single-screen executive communication layer** w
 
 ## 4. Dashboard Preview
 
-*(Ensure your exported screenshot filename matches the link below)*
-
 ![BridgeStep Executive Tableau Dashboard](dashboard_screenshot.png)

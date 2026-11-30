@@ -3,7 +3,7 @@
 **Project:** Capstone — AI Consulting Pitch (Round 1) -> Consulting Package & MVP (Round 2)  
 **Round 1 Client & Sector:** *BridgeStep Career Partners* — Medium-sized (~110 employees) Outplacement & Career Coaching Agency (Germany & Poland Mobile Games Practice)  
 **Round 1 Primary Use Case:** Evidence-Grounded CV Tailoring Assistant (RAG over candidate's verified prior CVs -> editable `.docx` + source citations + honest skill-gap flags)  
-**Status:** *Submitted for Round 1 Instructor Review — Decision pending feedback*
+**Status:** Submitted for Round 1 instructor review; awaiting feedback.
 
 ---
 
@@ -21,21 +21,12 @@
 
 ## 2. Instructor & Peer Feedback Received
 
-*(Fill in immediately after receiving Round 1 review feedback)*
-
-* **What landed well:**
-  * _[Pending review]_
-* **What was unclear or felt risky:**
-  * _[Pending review]_
-* **Suggested scope, industry, or compliance adjustments:**
-  * _[Pending review]_
+Instructor feedback has not yet been received. This section will be updated after the review.
 
 ---
 
 ## 3. Formal Decision (`KEEP` or `CHANGE`)
 
-* **Decision:** `[ ] KEEP` / `[ ] CHANGE` *(mark one after review)*
-* **Rationale:**
-  * _[Document why we are keeping the current sector/use case—e.g., narrowing from 3 use cases to Use Case 1 (+ optional Use Case 2)—or what changed if pivoting.]_
-* **Locked Round 2 MVP Scope:**
-  * _[Confirm the single end-to-end AI capability to build and test on 20 held-out synthetic JDs in Round 2.]_
+* **Decision:** Pending instructor feedback.
+* **Rationale:** The sector and use-case decision will be recorded after the review.
+* **Locked Round 2 MVP Scope:** The leading option is an evidence-grounded CV tailoring workflow tested on 20 held-out synthetic JDs; the final scope will follow the review.
