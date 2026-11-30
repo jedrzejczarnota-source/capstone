@@ -1,0 +1,618 @@
+[
+  {
+    "jd_id": "JD-01",
+    "candidate_id": "CAND-01",
+    "candidate_name": "Lukas Meyer",
+    "company_name": "SpreePlay Studios",
+    "role_title": "Lead Product Manager — Casual Puzzle",
+    "target_country": "Germany",
+    "retrieved_facts": 16,
+    "latency_seconds": 9.159,
+    "input_tokens": 1601,
+    "output_tokens": 695,
+    "total_tokens": 2296,
+    "cost_usd": 0.000657,
+    "cost_cents": 0.0657,
+    "json_valid": true,
+    "bullets_count": 8,
+    "citations_count": 8,
+    "gaps_flagged_count": 2,
+    "expected_gap_for_human_audit": "Japanese (JP) market localization launch experience; hands-on TikTok paid UA media buying",
+    "identified_gaps": [
+      "Hands-on experience launching localized builds in the Japanese (JP) mobile market",
+      "Managing TikTok paid user acquisition campaign buying directly"
+    ],
+    "parsed_output": {
+      "tailored_summary": "Lukas Meyer is a Lead Product Manager with 8 years of experience in free-to-play mobile games, specializing in casual puzzle titles that generate over EUR 15M in annual net revenue. He has a proven track record of enhancing monetization strategies and improving player retention metrics through data-driven decision-making and effective team leadership [LM-01 | CV-LM-04_Leadership].",
+      "tailored_bullets": [
+        "Defined quarterly product roadmaps and OKRs for a flagship match-3 mobile title with 450k DAU, driving strategic growth initiatives [LM-02 | CV-LM-01_Monetization].",
+        "Increased ARPDAU by 18% YoY through segmented IAP offers and dynamic store strategies, demonstrating a strong ability to enhance monetization [LM-02 | CV-LM-01_Monetization].",
+        "Executed a bi-weekly Battle Pass and seasonal event calendar, improving D30 retention from 11.2% to 14.1% and payer conversion from 3.4% to 4.6% [LM-04 | CV-LM-02_LiveOps].",
+        "Conducted over 40 statistically powered A/B tests annually using Amplitude and BigQuery SQL, significantly reducing feature rollout regressions by 35% [LM-05 | CV-LM-02_LiveOps].",
+        "Mentored a team of 4 Product Managers, fostering a collaborative environment to achieve product goals and align with leadership on revenue forecasts [LM-06 | CV-LM-04_Leadership].",
+        "Managed monthly revenue forecasting and KPI reporting for a casual portfolio, achieving a variance of +/-4% against quarterly net booking targets [LM-16 | CV-LM-01_Monetization].",
+        "Utilized AppLovin MAX for ad mediation, redesigning rewarded video placements to lift ad ARPDAU by 24% while maintaining D30 retention [LM-03 | CV-LM-01_Monetization].",
+        "Collaborated with User Acquisition and Data Science teams to align product LTV curves with paid campaign ROAS D30 targets across platforms [LM-11 | CV-LM-04_Leadership]."
+      ],
+      "matched_skills": [
+        "Product Management",
+        "Monetization Strategy",
+        "A/B Testing",
+        "SQL",
+        "Amplitude",
+        "BigQuery",
+        "Team Leadership",
+        "Revenue Forecasting"
+      ],
+      "evidence_citations": [
+        "LM-01 | CV-LM-04_Leadership",
+        "LM-02 | CV-LM-01_Monetization",
+        "LM-03 | CV-LM-01_Monetization",
+        "LM-04 | CV-LM-02_LiveOps",
+        "LM-05 | CV-LM-02_LiveOps",
+        "LM-06 | CV-LM-04_Leadership",
+        "LM-11 | CV-LM-04_Leadership",
+        "LM-16 | CV-LM-01_Monetization"
+      ],
+      "identified_gaps": [
+        "Hands-on experience launching localized builds in the Japanese (JP) mobile market",
+        "Managing TikTok paid user acquisition campaign buying directly"
+      ],
+      "grounding_check": "Zero unverified claims were added."
+    },
+    "raw_output": null
+  },
+  {
+    "jd_id": "JD-02",
+    "candidate_id": "CAND-01",
+    "candidate_name": "Lukas Meyer",
+    "company_name": "Polonia Arcade Interactive",
+    "role_title": "Principal Product Manager — Hybrid-Casual New Games",
+    "target_country": "Poland",
+    "retrieved_facts": 16,
+    "latency_seconds": 9.525,
+    "input_tokens": 1580,
+    "output_tokens": 682,
+    "total_tokens": 2262,
+    "cost_usd": 0.000646,
+    "cost_cents": 0.0646,
+    "json_valid": true,
+    "bullets_count": 7,
+    "citations_count": 8,
+    "gaps_flagged_count": 1,
+    "expected_gap_for_human_audit": "Web3 / blockchain token economies and smart-contract NFT storefronts",
+    "identified_gaps": [
+      "Experience building Web3 / blockchain token economies and smart-contract NFT storefronts."
+    ],
+    "parsed_output": {
+      "tailored_summary": "Lukas Meyer is a Lead Product Manager with 8 years of experience in free-to-play mobile games, specializing in hybrid-casual titles that generate over EUR 15M in annual net revenue. He has successfully driven 0-to-1 product development and optimized monetization strategies, demonstrating a strong ability to enhance player retention and revenue metrics through data-driven decision-making and collaboration with cross-functional teams [LM-01 | CV-LM-04_Leadership].",
+      "tailored_bullets": [
+        "Led the 0-to-1 soft launch of two hybrid-casual mobile games, achieving D1 retention of 43% and D7 retention of 16% through iterative improvements to FTUE and core gameplay loops [LM-07 | CV-LM-03_NewGames].",
+        "Conducted competitive market deconstructions of top-50 grossing casual titles using Sensor Tower, informing feature prioritization and product strategy [LM-12 | CV-LM-03_NewGames].",
+        "Optimized monetization strategies for a flagship match-3 title, increasing ARPDAU by 18% YoY through targeted offers and ad-mediation adjustments [LM-02 | CV-LM-01_Monetization].",
+        "Established a structured experimentation pipeline, executing over 40 A/B tests annually with Amplitude and BigQuery SQL, reducing feature rollout regressions by 35% [LM-05 | CV-LM-02_LiveOps].",
+        "Managed a team of 4 Product Managers, collaborating with Engineering and Design leads to align product roadmaps with quarterly OKR planning and KPI reviews [LM-06 | CV-LM-04_Leadership].",
+        "Redesigned the rewarded video placement flow across multiple game loops, lifting ad ARPDAU by 24% while maintaining D30 retention rates [LM-03 | CV-LM-01_Monetization].",
+        "Launched a bi-weekly Battle Pass and seasonal events, improving D30 retention from 11.2% to 14.1% and payer conversion from 3.4% to 4.6% [LM-04 | CV-LM-02_LiveOps]."
+      ],
+      "matched_skills": [
+        "Product Management",
+        "Monetization Strategy",
+        "Data Analysis",
+        "User Acquisition",
+        "A/B Testing",
+        "Market Research",
+        "Team Leadership",
+        "Cross-Functional Collaboration"
+      ],
+      "evidence_citations": [
+        "LM-01 | CV-LM-04_Leadership",
+        "LM-02 | CV-LM-01_Monetization",
+        "LM-03 | CV-LM-01_Monetization",
+        "LM-04 | CV-LM-02_LiveOps",
+        "LM-05 | CV-LM-02_LiveOps",
+        "LM-06 | CV-LM-04_Leadership",
+        "LM-07 | CV-LM-03_NewGames",
+        "LM-12 | CV-LM-03_NewGames"
+      ],
+      "identified_gaps": [
+        "Experience building Web3 / blockchain token economies and smart-contract NFT storefronts."
+      ],
+      "grounding_check": "Zero unverified claims were added."
+    },
+    "raw_output": null
+  },
+  {
+    "jd_id": "JD-03",
+    "candidate_id": "CAND-01",
+    "candidate_name": "Lukas Meyer",
+    "company_name": "AlsterPulse AdTech",
+    "role_title": "Head of Product — Direct-to-Consumer & Monetization Platform",
+    "target_country": "EU-Remote",
+    "retrieved_facts": 16,
+    "latency_seconds": 8.654,
+    "input_tokens": 1570,
+    "output_tokens": 727,
+    "total_tokens": 2297,
+    "cost_usd": 0.000672,
+    "cost_cents": 0.0672,
+    "json_valid": true,
+    "bullets_count": 8,
+    "citations_count": 9,
+    "gaps_flagged_count": 2,
+    "expected_gap_for_human_audit": "PCI-DSS Level 1 payment gateway certification management; B2B enterprise Salesforce CRM integrations",
+    "identified_gaps": [
+      "Experience managing PCI-DSS Level 1 payment gateway engineering certification",
+      "Experience with B2B enterprise Salesforce CRM integrations"
+    ],
+    "parsed_output": {
+      "tailored_summary": "Lukas Meyer is a seasoned Lead Product Manager with over 8 years of experience in mobile gaming, specializing in monetization strategies and direct-to-consumer webshops. He has successfully led product roadmaps for high-revenue titles and managed a team of Product Managers, demonstrating strong leadership and analytical skills in the gaming sector [LM-01 | CV-LM-04_Leadership].",
+      "tailored_bullets": [
+        "Led monetization strategy for a flagship match-3 mobile title, increasing ARPDAU by 18% YoY through innovative offers and ad-mediation adjustments [LM-02 | CV-LM-01_Monetization].",
+        "Scoped and launched a direct-to-consumer webshop pilot for top-tier VIP spenders, successfully shifting 9% of gross IAP bookings off app-store fees within 6 months [LM-09 | CV-LM-03_NewGames].",
+        "Managed a team of 4 Product Managers, collaborating with cross-functional teams to execute quarterly OKR planning and KPI reviews [LM-06 | CV-LM-04_Leadership].",
+        "Established a structured experimentation pipeline, running over 40 A/B tests annually, which reduced feature rollout regressions by 35% [LM-05 | CV-LM-02_LiveOps].",
+        "Owned monthly revenue forecasting and KPI reporting for a casual portfolio, achieving a variance of within +/-4% against quarterly net booking targets [LM-16 | CV-LM-01_Monetization].",
+        "Redesigned rewarded video placement flow across multiple game loops, lifting ad ARPDAU by 24% while maintaining D30 retention [LM-03 | CV-LM-01_Monetization].",
+        "Launched a bi-weekly Battle Pass and seasonal events, improving D30 retention from 11.2% to 14.1% and payer conversion from 3.4% to 4.6% [LM-04 | CV-LM-02_LiveOps].",
+        "Authored competitive deconstructions of top-grossing titles to inform feature prioritization, leveraging insights from Sensor Tower and Data.ai [LM-12 | CV-LM-03_NewGames]."
+      ],
+      "matched_skills": [
+        "Product Management",
+        "Monetization Strategy",
+        "Direct-to-Consumer Webshops",
+        "Revenue Forecasting",
+        "A/B Testing",
+        "Team Leadership",
+        "Data Analysis",
+        "English (C2 fluent)",
+        "German (B2 professional working proficiency)"
+      ],
+      "evidence_citations": [
+        "[LM-01 | CV-LM-04_Leadership]",
+        "[LM-02 | CV-LM-01_Monetization]",
+        "[LM-03 | CV-LM-01_Monetization]",
+        "[LM-04 | CV-LM-02_LiveOps]",
+        "[LM-05 | CV-LM-02_LiveOps]",
+        "[LM-06 | CV-LM-04_Leadership]",
+        "[LM-09 | CV-LM-03_NewGames]",
+        "[LM-12 | CV-LM-03_NewGames]",
+        "[LM-16 | CV-LM-01_Monetization]"
+      ],
+      "identified_gaps": [
+        "Experience managing PCI-DSS Level 1 payment gateway engineering certification",
+        "Experience with B2B enterprise Salesforce CRM integrations"
+      ],
+      "grounding_check": "Zero unverified claims were added."
+    },
+    "raw_output": null
+  },
+  {
+    "jd_id": "JD-04",
+    "candidate_id": "CAND-01",
+    "candidate_name": "Lukas Meyer",
+    "company_name": "BavariaTap Games",
+    "role_title": "Senior Product Manager — LiveOps & Growth",
+    "target_country": "Germany",
+    "retrieved_facts": 16,
+    "latency_seconds": 14.627,
+    "input_tokens": 1555,
+    "output_tokens": 729,
+    "total_tokens": 2284,
+    "cost_usd": 0.000671,
+    "cost_cents": 0.0671,
+    "json_valid": true,
+    "bullets_count": 8,
+    "citations_count": 9,
+    "gaps_flagged_count": 2,
+    "expected_gap_for_human_audit": "Production Python machine-learning / PyTorch churn model deployment",
+    "identified_gaps": [
+      "Experience with production Python machine-learning model deployment using PyTorch for churn prediction",
+      "Specific experience with city-builder or casual mobile loops beyond the mentioned role"
+    ],
+    "parsed_output": {
+      "tailored_summary": "Lukas Meyer is a Lead Product Manager with 8 years of experience in free-to-play mobile games, specializing in casual titles and LiveOps strategies that drive significant revenue growth. He has successfully managed product roadmaps and monetization strategies, achieving notable improvements in retention and conversion metrics, particularly in city-builder games [LM-01 | CV-LM-04_Leadership].",
+      "tailored_bullets": [
+        "Led the launch of a bi-weekly Battle Pass and seasonal event calendar, increasing D30 retention from 11.2% to 14.1% and payer conversion from 3.4% to 4.6% at RheinPlay Interactive [LM-04 | CV-LM-02_LiveOps].",
+        "Established a structured experimentation pipeline, executing over 40 A/B tests annually using Amplitude and BigQuery SQL, which reduced feature rollout regressions by 35% [LM-05 | CV-LM-02_LiveOps].",
+        "Managed the monetization strategy for a flagship match-3 title, achieving an 18% YoY increase in ARPDAU through targeted offers and ad-mediation strategies [LM-02 | CV-LM-01_Monetization].",
+        "Served as Product Manager for a casual city-builder mobile game, effectively balancing soft-currency sinks and sources while managing Jira backlogs for a cross-functional team [LM-10 | CV-LM-02_LiveOps].",
+        "Collaborated with User Acquisition and Data Science teams to align product updates with paid campaign ROAS D30 targets, ensuring strategic growth across iOS and Android platforms [LM-11 | CV-LM-04_Leadership].",
+        "Owned the 0-to-1 soft launch of two hybrid-casual games, iterating on core loops to achieve a D1 retention rate of 43% and D7 retention of 16% [LM-07 | CV-LM-03_NewGames].",
+        "Redesigned rewarded video placement flows across multiple game loops, resulting in a 24% increase in ad ARPDAU while maintaining D30 retention [LM-03 | CV-LM-01_Monetization].",
+        "Authored competitive deconstructions of top-grossing casual titles to inform feature backlog prioritization, leveraging insights from Sensor Tower and Data.ai [LM-12 | CV-LM-04_Leadership]."
+      ],
+      "matched_skills": [
+        "SQL",
+        "Amplitude",
+        "Jira",
+        "Figma"
+      ],
+      "evidence_citations": [
+        "LM-01 | CV-LM-04_Leadership",
+        "LM-02 | CV-LM-01_Monetization",
+        "LM-03 | CV-LM-01_Monetization",
+        "LM-04 | CV-LM-02_LiveOps",
+        "LM-05 | CV-LM-02_LiveOps",
+        "LM-10 | CV-LM-02_LiveOps",
+        "LM-11 | CV-LM-04_Leadership",
+        "LM-07 | CV-LM-03_NewGames",
+        "LM-12 | CV-LM-04_Leadership"
+      ],
+      "identified_gaps": [
+        "Experience with production Python machine-learning model deployment using PyTorch for churn prediction",
+        "Specific experience with city-builder or casual mobile loops beyond the mentioned role"
+      ],
+      "grounding_check": "Zero unverified claims were added."
+    },
+    "raw_output": null
+  },
+  {
+    "jd_id": "JD-05",
+    "candidate_id": "CAND-02",
+    "candidate_name": "Zofia Kowalska",
+    "company_name": "Krakow Citadel Games",
+    "role_title": "Senior Economy & Systems Game Designer",
+    "target_country": "Poland",
+    "retrieved_facts": 15,
+    "latency_seconds": 7.129,
+    "input_tokens": 1512,
+    "output_tokens": 653,
+    "total_tokens": 2165,
+    "cost_usd": 0.000619,
+    "cost_cents": 0.0619,
+    "json_valid": true,
+    "bullets_count": 7,
+    "citations_count": 8,
+    "gaps_flagged_count": 1,
+    "expected_gap_for_human_audit": "C++ gameplay scripting in Unreal Engine 5",
+    "identified_gaps": [
+      "Proficiency scripting gameplay systems in C++ within Unreal Engine 5"
+    ],
+    "parsed_output": {
+      "tailored_summary": "Zofia Kowalska is a Senior Game Designer with 7 years of experience specializing in mid-core mobile F2P design, focusing on progression systems and economies. She has a proven track record of enhancing player engagement and monetization strategies through data-driven design and collaboration with cross-functional teams, particularly in tactical RPGs and strategy games [ZK-01 | CV-ZK-02_CoreSystems].",
+      "tailored_bullets": [
+        "Architected and balanced a dual-currency F2P hero-upgrade economy for a mid-core tactical RPG using Machinations and Excel Monte Carlo simulations, impacting 180k DAU [ZK-02 | CV-ZK-01_Economy].",
+        "Owned combat balancing and skill-tree tuning across 45 playable units in Unity ScriptableObjects and JSON configs, reducing PvP meta-dominance outliers by 40% [ZK-04 | CV-ZK-02_CoreSystems].",
+        "Designed transparent pity-timer summon mechanics and tiered bundle valuations that raised D14 payer conversion by 22% while ensuring free-player progression viability [ZK-03 | CV-ZK-01_Economy].",
+        "Partnered with Product Managers to run 15 economy and onboarding A/B tests, validating new starter-bundle pacing and energy-regeneration timers [ZK-11 | CV-ZK-01_Economy].",
+        "Analyzed level-by-level failure telemetry in SQL and Looker to smooth difficulty spikes, cutting mid-campaign player churn by 19% [ZK-08 | CV-ZK-01_Economy].",
+        "Designed an alliance boss-raid cooperative meta-feature, increasing D60 retention among guild members by 5.4 percentage points [ZK-05 | CV-ZK-02_CoreSystems].",
+        "Created low-fidelity interactive UI wireframes in Figma for inventory and crafting screens, shortening design-to-engineering handoff cycles by 25% [ZK-10 | CV-ZK-03_NarrativeMeta]."
+      ],
+      "matched_skills": [
+        "Machinations",
+        "Excel",
+        "Unity",
+        "JSON",
+        "SQL",
+        "Polish (Native)",
+        "English (C1/C2 fluent)"
+      ],
+      "evidence_citations": [
+        "ZK-01 | CV-ZK-02_CoreSystems",
+        "ZK-02 | CV-ZK-01_Economy",
+        "ZK-03 | CV-ZK-01_Economy",
+        "ZK-04 | CV-ZK-02_CoreSystems",
+        "ZK-05 | CV-ZK-02_CoreSystems",
+        "ZK-08 | CV-ZK-01_Economy",
+        "ZK-10 | CV-ZK-03_NarrativeMeta",
+        "ZK-11 | CV-ZK-01_Economy"
+      ],
+      "identified_gaps": [
+        "Proficiency scripting gameplay systems in C++ within Unreal Engine 5"
+      ],
+      "grounding_check": "Zero unverified claims were added."
+    },
+    "raw_output": null
+  },
+  {
+    "jd_id": "JD-06",
+    "candidate_id": "CAND-02",
+    "candidate_name": "Zofia Kowalska",
+    "company_name": "Brandenburg Tactics GmbH",
+    "role_title": "Senior Game Designer — Social Meta & Live Events",
+    "target_country": "Germany",
+    "retrieved_facts": 15,
+    "latency_seconds": 7.369,
+    "input_tokens": 1518,
+    "output_tokens": 658,
+    "total_tokens": 2176,
+    "cost_usd": 0.000623,
+    "cost_cents": 0.0622,
+    "json_valid": true,
+    "bullets_count": 7,
+    "citations_count": 8,
+    "gaps_flagged_count": 2,
+    "expected_gap_for_human_audit": "Native-level German (C2); Nintendo Switch / PS5 console TRC certification shipping experience",
+    "identified_gaps": [
+      "Native-level German (C2) language proficiency",
+      "Prior Nintendo Switch / PlayStation 5 console TRC certification shipping experience"
+    ],
+    "parsed_output": {
+      "tailored_summary": "Zofia Kowalska is a Senior Game Designer with over 7 years of experience in designing progression systems and meta-game loops for mid-core strategy and RPG mobile games. She has a proven track record of enhancing player retention and engagement through innovative game features and collaborative design practices, including experience with GDDs and community feedback integration [ZK-01 | CV-ZK-02_CoreSystems].",
+      "tailored_bullets": [
+        "Designed an alliance boss-raid cooperative meta-feature from GDD to live release, increasing D60 retention among guild members by 5.4 percentage points [ZK-05 | CV-ZK-02_CoreSystems].",
+        "Authored modular GDDs and feature specs in Confluence/Miro, mentoring junior designers on documentation standards and playtest synthesis [ZK-09 | CV-ZK-03_NarrativeMeta].",
+        "Built low-fidelity interactive UI wireframes in Figma for inventory, crafting, and battle-pass screens, shortening design-to-engineering handoff cycles by 25% [ZK-10 | CV-ZK-03_NarrativeMeta].",
+        "Synthesized qualitative player feedback from Discord and app-store reviews into bi-weekly balance patch proposals approved by the Game Director [ZK-15 | CV-ZK-03_NarrativeMeta].",
+        "Analyzed level-by-level failure telemetry in SQL and Looker to smooth difficulty spikes, cutting mid-campaign player churn by 19% [ZK-08 | CV-ZK-01_Economy].",
+        "Designed transparent pity-timer summon mechanics and tiered bundle valuations that raised D14 payer conversion by 22% while maintaining free-player progression [ZK-03 | CV-ZK-01_Economy].",
+        "Owned combat balancing and skill-tree tuning across 45 playable units directly in Unity ScriptableObjects, reducing PvP meta-dominance outliers by 40% [ZK-04 | CV-ZK-02_CoreSystems]."
+      ],
+      "matched_skills": [
+        "Unity Editor",
+        "Figma",
+        "Confluence",
+        "SQL",
+        "Game Design",
+        "Mentoring",
+        "Community Feedback Integration"
+      ],
+      "evidence_citations": [
+        "ZK-01 | CV-ZK-02_CoreSystems",
+        "ZK-05 | CV-ZK-02_CoreSystems",
+        "ZK-09 | CV-ZK-03_NarrativeMeta",
+        "ZK-10 | CV-ZK-03_NarrativeMeta",
+        "ZK-15 | CV-ZK-03_NarrativeMeta",
+        "ZK-08 | CV-ZK-01_Economy",
+        "ZK-03 | CV-ZK-01_Economy",
+        "ZK-04 | CV-ZK-02_CoreSystems"
+      ],
+      "identified_gaps": [
+        "Native-level German (C2) language proficiency",
+        "Prior Nintendo Switch / PlayStation 5 console TRC certification shipping experience"
+      ],
+      "grounding_check": "Zero unverified claims were added."
+    },
+    "raw_output": null
+  },
+  {
+    "jd_id": "JD-07",
+    "candidate_id": "CAND-02",
+    "candidate_name": "Zofia Kowalska",
+    "company_name": "NordicHex Mobile",
+    "role_title": "Lead Systems Designer — Strategy & Tower Defense",
+    "target_country": "EU-Remote",
+    "retrieved_facts": 15,
+    "latency_seconds": 7.867,
+    "input_tokens": 1503,
+    "output_tokens": 653,
+    "total_tokens": 2156,
+    "cost_usd": 0.000617,
+    "cost_cents": 0.0617,
+    "json_valid": true,
+    "bullets_count": 8,
+    "citations_count": 8,
+    "gaps_flagged_count": 1,
+    "expected_gap_for_human_audit": "3D character rigging in Blender; HLSL shader authoring",
+    "identified_gaps": [
+      "Hands-on 3D character rigging and shader authoring in Blender and HLSL"
+    ],
+    "parsed_output": {
+      "tailored_summary": "Zofia Kowalska is a Senior Game Designer with over 7 years of experience in mobile strategy game design, specializing in F2P economies and combat systems. She has successfully designed core combat loops and campaign encounters for a mobile tower-defense title that achieved 3.2M downloads, and has a strong background in using SQL and Looker for telemetry analysis to enhance player retention and engagement [ZK-01 | CV-ZK-02_CoreSystems].",
+      "tailored_bullets": [
+        "Designed core combat loops and 80 campaign encounters for a mobile tower-defense strategy title that reached 3.2M downloads globally [ZK-07 | CV-ZK-02_CoreSystems].",
+        "Utilized SQL and Looker to analyze failure telemetry, smoothing difficulty spikes and reducing mid-campaign player churn by 19% [ZK-08 | CV-ZK-01_Economy].",
+        "Architected and balanced a dual-currency F2P hero-upgrade economy, enhancing player engagement and progression systems [ZK-02 | CV-ZK-01_Economy].",
+        "Owned combat balancing and skill-tree tuning in Unity, reducing PvP meta-dominance outliers by 40% [ZK-04 | CV-ZK-02_CoreSystems].",
+        "Designed onboarding tutorials that effectively introduced new players to game mechanics, contributing to improved retention rates [ZK-07 | CV-ZK-02_CoreSystems].",
+        "Created and implemented transparent pity-timer summon mechanics that increased payer conversion by 22% [ZK-03 | CV-ZK-01_Economy].",
+        "Collaborated with cross-functional teams to develop low-fidelity interactive UI wireframes in Figma, streamlining design processes [ZK-10 | CV-ZK-03_NarrativeMeta].",
+        "Mentored junior designers on documentation standards and playtesting, fostering a collaborative design environment [ZK-09 | CV-ZK-03_NarrativeMeta]."
+      ],
+      "matched_skills": [
+        "Unity",
+        "SQL",
+        "Looker",
+        "Figma",
+        "Excel",
+        "JSON",
+        "Game Design",
+        "F2P Economy Design"
+      ],
+      "evidence_citations": [
+        "ZK-01 | CV-ZK-02_CoreSystems",
+        "ZK-02 | CV-ZK-01_Economy",
+        "ZK-03 | CV-ZK-01_Economy",
+        "ZK-04 | CV-ZK-02_CoreSystems",
+        "ZK-07 | CV-ZK-02_CoreSystems",
+        "ZK-08 | CV-ZK-01_Economy",
+        "ZK-09 | CV-ZK-03_NarrativeMeta",
+        "ZK-10 | CV-ZK-03_NarrativeMeta"
+      ],
+      "identified_gaps": [
+        "Hands-on 3D character rigging and shader authoring in Blender and HLSL"
+      ],
+      "grounding_check": "Zero unverified claims were added."
+    },
+    "raw_output": null
+  },
+  {
+    "jd_id": "JD-08",
+    "candidate_id": "CAND-03",
+    "candidate_name": "Tobias Brandt",
+    "company_name": "ElbeStar Games",
+    "role_title": "Senior LiveOps Manager — Mobile F2P",
+    "target_country": "Germany",
+    "retrieved_facts": 15,
+    "latency_seconds": 7.611,
+    "input_tokens": 1469,
+    "output_tokens": 635,
+    "total_tokens": 2104,
+    "cost_usd": 0.000601,
+    "cost_cents": 0.0601,
+    "json_valid": true,
+    "bullets_count": 7,
+    "citations_count": 8,
+    "gaps_flagged_count": 2,
+    "expected_gap_for_human_audit": "Real-money gambling / UKGC sportsbook regulatory compliance",
+    "identified_gaps": [
+      "5+ years in mobile LiveOps (Tobias has 7 years, which meets this requirement)",
+      "Experience managing real-money gambling / UKGC sportsbook regulatory compliance (not present in the archive)"
+    ],
+    "parsed_output": {
+      "tailored_summary": "Tobias Brandt is a Senior LiveOps & Monetization Manager with 7 years of experience in managing global event calendars and live operations for mobile free-to-play games. He has a proven track record of increasing revenue and optimizing operational efficiency, utilizing tools like PlayFab and SQL, and is fluent in both German and English [TB-01 | CV-TB-01_LiveEvents].",
+      "tailored_bullets": [
+        "Owned a 12-month LiveOps event calendar across 2 live mobile games, driving a 26% increase in seasonal event net revenue year-over-year [TB-02 | CV-TB-01_LiveEvents].",
+        "Managed daily live configurations and offer deployments via PlayFab and custom CMS tools, achieving 99.4% incident-free event launches across 150+ events [TB-03 | CV-TB-01_LiveEvents].",
+        "Coordinated Art, QA, and Localization deliverables for Battle Pass seasons and holiday events across 9 localized languages [TB-08 | CV-TB-01_LiveEvents].",
+        "Created automated post-event performance reports in SQL and Tableau, tracking key metrics such as participation and incremental revenue lift [TB-07 | CV-TB-03_DataPricing].",
+        "Standardized LiveOps QA runbooks and incident post-mortem templates, reducing weekly event setup labor from 14 hours to 6 hours per coordinator [TB-11 | CV-TB-01_LiveEvents].",
+        "Designed automated player-lifecycle journeys in Braze, recovering 11% of lapsed players and enhancing player engagement [TB-05 | CV-TB-02_CRMRetention].",
+        "Collaborated with Legal to ensure GDPR-compliant push/email consent flows across EU player segments [TB-15 | CV-TB-02_CRMRetention]."
+      ],
+      "matched_skills": [
+        "PlayFab",
+        "Firebase Remote Config",
+        "SQL",
+        "Tableau",
+        "Braze CRM",
+        "German (Native)",
+        "English (C2 fluent)"
+      ],
+      "evidence_citations": [
+        "TB-01 | CV-TB-01_LiveEvents",
+        "TB-02 | CV-TB-01_LiveEvents",
+        "TB-03 | CV-TB-01_LiveEvents",
+        "TB-08 | CV-TB-01_LiveEvents",
+        "TB-07 | CV-TB-03_DataPricing",
+        "TB-11 | CV-TB-01_LiveEvents",
+        "TB-05 | CV-TB-02_CRMRetention",
+        "TB-15 | CV-TB-02_CRMRetention"
+      ],
+      "identified_gaps": [
+        "5+ years in mobile LiveOps (Tobias has 7 years, which meets this requirement)",
+        "Experience managing real-money gambling / UKGC sportsbook regulatory compliance (not present in the archive)"
+      ],
+      "grounding_check": "Zero unverified claims were added."
+    },
+    "raw_output": null
+  },
+  {
+    "jd_id": "JD-09",
+    "candidate_id": "CAND-03",
+    "candidate_name": "Tobias Brandt",
+    "company_name": "OdraPlay Entertainment",
+    "role_title": "Monetization & CRM Lifecycle Lead",
+    "target_country": "Poland",
+    "retrieved_facts": 15,
+    "latency_seconds": 6.836,
+    "input_tokens": 1495,
+    "output_tokens": 596,
+    "total_tokens": 2091,
+    "cost_usd": 0.000582,
+    "cost_cents": 0.0582,
+    "json_valid": true,
+    "bullets_count": 7,
+    "citations_count": 8,
+    "gaps_flagged_count": 2,
+    "expected_gap_for_human_audit": "Polish language fluency; direct management of a 10-person customer support call center",
+    "identified_gaps": [
+      "Fluency in Polish",
+      "Direct management of a 10-person customer support call center"
+    ],
+    "parsed_output": {
+      "tailored_summary": "Senior LiveOps & Monetization Manager with over 7 years of experience in mobile free-to-play monetization and CRM lifecycle management. Proven track record in increasing ARPPU and reducing churn through data-driven strategies and automated player engagement initiatives, with expertise in Braze and SQL analytics [TB-01 | CV-TB-01_LiveEvents].",
+      "tailored_bullets": [
+        "Developed 6 behavioral spending segments and executed tailored IAP bundle ladders, resulting in a 15% increase in ARPPU and a 21% rise in repeat-purchase rates [TB-04 | CV-TB-03_DataPricing].",
+        "Automated player lifecycle journeys in Braze, including push notifications and email win-backs, recovering 11% of lapsed players [TB-05 | CV-TB-02_CRMRetention].",
+        "Conducted 30+ price-elasticity and offer-UI A/B tests, enhancing starter-pack conversion rates from 2.9% to 4.1% [TB-09 | CV-TB-03_DataPricing].",
+        "Managed Apple App Store and Google Play submissions, achieving 14 featured placements that drove 190k organic re-engagements [TB-10 | CV-TB-02_CRMRetention].",
+        "Implemented a structured VIP loyalty tier, reducing churn among top spenders by 28% through enhanced support workflows [TB-06 | CV-TB-02_CRMRetention].",
+        "Created automated performance reports using SQL and Tableau to track event participation and revenue metrics [TB-07 | CV-TB-03_DataPricing].",
+        "Ensured GDPR compliance in push/email consent flows, collaborating with Legal to maintain opt-in tracking across EU player segments [TB-15 | CV-TB-02_CRMRetention]."
+      ],
+      "matched_skills": [
+        "Braze",
+        "SQL",
+        "Tableau",
+        "Mobile F2P monetization",
+        "CRM lifecycle management"
+      ],
+      "evidence_citations": [
+        "TB-01 | CV-TB-01_LiveEvents",
+        "TB-04 | CV-TB-03_DataPricing",
+        "TB-05 | CV-TB-02_CRMRetention",
+        "TB-06 | CV-TB-02_CRMRetention",
+        "TB-09 | CV-TB-03_DataPricing",
+        "TB-10 | CV-TB-02_CRMRetention",
+        "TB-07 | CV-TB-03_DataPricing",
+        "TB-15 | CV-TB-02_CRMRetention"
+      ],
+      "identified_gaps": [
+        "Fluency in Polish",
+        "Direct management of a 10-person customer support call center"
+      ],
+      "grounding_check": "Zero unverified claims were added."
+    },
+    "raw_output": null
+  },
+  {
+    "jd_id": "JD-10",
+    "candidate_id": "CAND-03",
+    "candidate_name": "Tobias Brandt",
+    "company_name": "MitteFun Publishing",
+    "role_title": "Head of LiveOps & Player Retention",
+    "target_country": "EU-Remote",
+    "retrieved_facts": 15,
+    "latency_seconds": 9.164,
+    "input_tokens": 1483,
+    "output_tokens": 674,
+    "total_tokens": 2157,
+    "cost_usd": 0.000627,
+    "cost_cents": 0.0627,
+    "json_valid": true,
+    "bullets_count": 8,
+    "citations_count": 9,
+    "gaps_flagged_count": 2,
+    "expected_gap_for_human_audit": "Building backend microservices in Go (Golang); Kubernetes cluster administration",
+    "identified_gaps": [
+      "Experience with building custom backend microservices in Go (Golang)",
+      "Kubernetes cluster administration"
+    ],
+    "parsed_output": {
+      "tailored_summary": "Senior LiveOps & Monetization Manager with 7 years of experience in mobile free-to-play titles, specializing in event management, player retention strategies, and monetization optimization. Proven track record in reducing VIP churn and increasing event revenue through data-driven decision-making and effective CRM lifecycle programs [TB-01 | CV-TB-01_LiveEvents].",
+      "tailored_bullets": [
+        "Standardized LiveOps governance across multiple titles, enhancing operational efficiency and player engagement [TB-11 | CV-TB-01_LiveEvents].",
+        "Owned a 12-month LiveOps event calendar for two live mobile games, achieving a 26% increase in seasonal event net revenue year-over-year [TB-02 | CV-TB-01_LiveEvents].",
+        "Managed daily live configurations and offer deployments via PlayFab and Firebase, ensuring 99.4% incident-free event launches across 150+ events [TB-03 | CV-TB-01_LiveEvents].",
+        "Designed automated player-lifecycle journeys in Braze, recovering 11% of lapsed players and enhancing overall player retention [TB-05 | CV-TB-02_CRMRetention].",
+        "Launched a structured VIP loyalty program that reduced churn among top spenders by 28%, demonstrating effective VIP churn-reduction initiatives [TB-06 | CV-TB-02_CRMRetention].",
+        "Created automated performance reports in SQL and Tableau, providing insights on participation and revenue lift, crucial for incremental revenue reporting [TB-07 | CV-TB-03_DataPricing].",
+        "Built behavioral spending segments that increased ARPPU by 15% and repeat-purchase rate by 21%, showcasing expertise in monetization strategies [TB-04 | CV-TB-03_DataPricing].",
+        "Collaborated with cross-functional teams to ensure GDPR compliance in player communications, enhancing trust and engagement among EU player segments [TB-15 | CV-TB-02_CRMRetention]."
+      ],
+      "matched_skills": [
+        "LiveOps",
+        "Monetization",
+        "Player Retention",
+        "PlayFab",
+        "Firebase Remote Config",
+        "Braze CRM",
+        "SQL",
+        "Tableau",
+        "Amplitude",
+        "German (Native)",
+        "English (C2 fluent)"
+      ],
+      "evidence_citations": [
+        "TB-01 | CV-TB-01_LiveEvents",
+        "TB-02 | CV-TB-01_LiveEvents",
+        "TB-03 | CV-TB-01_LiveEvents",
+        "TB-04 | CV-TB-03_DataPricing",
+        "TB-05 | CV-TB-02_CRMRetention",
+        "TB-06 | CV-TB-02_CRMRetention",
+        "TB-07 | CV-TB-03_DataPricing",
+        "TB-11 | CV-TB-01_LiveEvents",
+        "TB-15 | CV-TB-02_CRMRetention"
+      ],
+      "identified_gaps": [
+        "Experience with building custom backend microservices in Go (Golang)",
+        "Kubernetes cluster administration"
+      ],
+      "grounding_check": "Zero unverified claims were added."
+    },
+    "raw_output": null
+  }
+]

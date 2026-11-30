@@ -33,8 +33,25 @@ from langsmith import traceable
 # Configuration & Paths
 # ---------------------------------------------------------------------------
 SCRIPT_DIR = Path(__file__).resolve().parent
-REPO_ROOT = SCRIPT_DIR.parent
-DATA_DIR = REPO_ROOT / "data"
+
+# Resolve paths from the repository root so the script remains runnable even
+# when launched from a different working directory.
+_ROOT_CANDIDATES = (SCRIPT_DIR, SCRIPT_DIR.parent)
+REPO_ROOT = next(
+    (
+        root
+        for root in _ROOT_CANDIDATES
+        if (root / ".env").exists()
+        or (root / "data" / "synthetic_cv_archive.csv").exists()
+        or (root / "synthetic_cv_archive.csv").exists()
+    ),
+    SCRIPT_DIR,
+)
+DATA_DIR = (
+    REPO_ROOT / "data"
+    if (REPO_ROOT / "data" / "synthetic_cv_archive.csv").exists()
+    else REPO_ROOT
+)
 
 CV_ARCHIVE_PATH = DATA_DIR / "synthetic_cv_archive.csv"
 JDS_PATH = DATA_DIR / "synthetic_jds.csv"
