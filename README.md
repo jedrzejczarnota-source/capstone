@@ -1,111 +1,100 @@
-# Capstone Round 1 — AI Consulting Pitch for BridgeStep Career Partners
+# Capstone Project — AI Consulting Package & Working MVP for BridgeStep Career Partners
 
-**Client Scenario:** *BridgeStep Career Partners* (fictional benchmark) — a medium-sized (~110-employee) Outplacement & Career Coaching agency supporting displaced mobile games professionals across **Germany and Poland** (Berlin & Warsaw offices).  
+**Client Scenario:** *BridgeStep Career Partners* (fictional benchmark) — a medium-sized (~110-employee) Outplacement & Career Coaching agency supporting displaced mobile games professionals across **Germany and Poland** (Berlin & Warsaw; 40 coaches in the games practice).  
 **Executive Stakeholder:** Chleo (CEO) — skeptical of AI, concerned that AI is an untrustworthy "black box."  
-**Primary Use Case:** **Evidence-Grounded CV Tailoring Assistant ("Glass-Box RAG")** — retrieves strictly from a candidate's verified prior CV archive to draft role-specific CVs with inline source citations and explicit skill-gap flags for mandatory human-in-the-loop coach review.  
-**Data Compliance Notice:** **100% public research benchmarks and synthetic data only.** Zero real client records and zero real personal data are stored or processed in this repository.
+**Target Use Case:** **Evidence-Grounded CV Tailoring Assistant ("Glass-Box RAG" -> `.docx`)** — retrieves strictly from a candidate's verified prior CV archive to draft role-specific CVs with inline `[FACT_ID | SOURCE_CV_VERSION]` citations, cross-border language alerts, and honest skill-gap flags for mandatory human-in-the-loop coach review.  
+**Data & Compliance Notice:** **100% public research benchmarks and synthetic data only.** Zero real client records or real personal data are stored or processed in this repository. All regulatory documents reflect a **Compliance-Prepared** pre-deployment posture pending formal DPO sign-off before Pilot Week 3.
 
 ---
 
-## Executive Summary (The Pitch for Chleo)
+## Executive Summary
 
-| Finding / Proof Point | Evidence in This Repo |
+| Dimension | Key Finding / Deliverable Evidence |
 | :--- | :--- |
-| **Why Tailoring Matters** | Synthetic pilot analysis (`n = 90` DE/PL mobile-gaming applications) shows manual coach-tailored CVs achieve a **37.0%** interview rate vs. **10.0%** for generic master CVs — nearly a **3.7x** lift. |
-| **The Operational Bottleneck** | Manual tailoring consumes **85.0 minutes** and **4.6 days** per application, limiting coaches to tailoring only **30%** of outgoing applications during studio layoff waves. |
-| **Validating Chleo's Fear** | Unverified, off-the-shelf AI cuts prep time to ~20 min but introduces factual errors or hallucinations in **47.8%** of drafts. |
-| **The "Glass-Box" Proof of Concept** | Our 6-node **n8n POC** pulls strictly from a candidate's verified fact archive (`CV_Archive`), cites `[FACT_ID | SOURCE_CV_VERSION]` on every bullet, isolates missing JD requirements in an `identified_gaps` column, and flags every draft `Needs Coach Review`. |
-| **Measured Observability (LangSmith)** | Across **10 traced synthetic JDs** (`bridgestep-cv-tailoring-r1`, `gpt-4o-mini`), average generation latency is **8.79 seconds** and average API cost is **0.0631 US cents ($0.000631)** per tailored CV. |
-| **Business Case & Staged Risk** | Pilot build of **€16,000** (20 consultant days) + **~€31/mo** operating cost yields **€7,000/mo** in reclaimed coach capacity (**€4,083/mo** conservative), paying back in **~2.3 months** (**4.0 months** conservative) via a 2-week MVP -> 8-week single-office pilot -> 4-week rollout. |
+| **Business Bottleneck (Synthetic Model)** | Across 90 modeled DE/PL mobile-gaming applications (`data/mobile_games_outplacement_synthetic.csv`), manual coach tailoring illustrates a **37.0%** interview rate vs. **10.0%** for generic CVs—but takes **85 min / 4.6 days** per application. Unverified generic AI cuts time to ~20 min but illustrates factual errors in **47.8%** of drafts. |
+| **Hardened No-Code POC (`poc/`)** | Loop-free 8-node **n8n + Google Sheets** workflow (`poc/poc_workflow.json`) with strict per-candidate isolation, programmatic citation ID verification, anti-false-gap rules, `language_alerts`, and graceful error handling. |
+| **Working MVP (`mvp/`)** | Self-contained **Python + Streamlit + LangChain** app (`mvp/app.py`) featuring side-by-side bullet-to-source verification, red cross-border language banners, mandatory Human-in-the-Loop sign-off, editable **`.docx`** export, and a **20-JD held-out evaluation** (`mvp/eval_20.py`). |
+| **Measured Observability (LangSmith)** | 10 traced Round 1 runs (`bridgestep-cv-tailoring-r1`, `gpt-4o-mini`): **8.79 s** average latency and **0.0631 US cents ($0.000631)** average API cost per tailored CV. |
+| **Financial Business Case (`roi_risk_assessment.md`)** | **€26,000** total upfront CapEx (€18k ring-fenced for Pilot + €8k conditional Rollout) + **€372/mo** production OpEx. **12-Month Base ROI: 698.9%** (**270.3%** conservative; **+5.8%** severe cash-only stress test); **36-Month Base ROI: 2,264.4%**; Break-even in **Month 5**. |
+| **EU AI Act & GDPR Readiness (`compliance/`)** | Strictly **candidate-side** assistive drafting (excluded from EU AI Act Annex III Point 4(a) High-Risk recruitment AI); aligned with active **Art. 50** transparency (Aug 2026) and voluntary **Art. 4** coach literacy; GDPR architecture built on **EU Frankfurt PostgreSQL/`pgvector`**, **OpenAI EU Data Residency + Zero Data Retention**, and **LangSmith EU**. |
 
 ---
 
-## Repository Structure
+## Repository Structure (Round 1 + Round 2)
 
 ```text
-capstone-round1/
-├── data/
-│   ├── mobile_games_outplacement_synthetic.csv   # 90-row synthetic Tableau dataset
-│   ├── data_documentation.md                     # Schema, empirical grounding & chart plan
-│   ├── synthetic_cv_archive.csv                  # 46 verified CV facts across 3 fictional candidates
-│   ├── synthetic_jds.csv                         # 10 synthetic DE/PL/EU-Remote mobile-gaming JDs
-│   └── synthetic_outplacement_cv_tailoring_dataset_90_rows.md  # Raw 90-row synthetic dataset reference
-├── research/
-│   ├── sector_research.md                        # Req 1: DE/PL mobile games & outplacement research
-│   ├── opportunities_risks.md                    # Req 2: Opportunity/risk map & EU AI Act red lines
-│   └── use_cases.md                              # Req 3: 3 right-sized AI use cases for 110-person firm
-├── dashboard/
-│   ├── dashboard.twbx                            # Req 4: Packaged Tableau workbook
-│   ├── dashboard_screenshot.png                  # Static preview of published Tableau dashboard
-│   └── dashboard_documentation.md                # Req 4: Metrics, design choices & stakeholder story
-├── n8n/
-│   ├── workflow.json                             # Req 5: Importable 6-node n8n POC workflow
-│   ├── workflow_documentation.md                 # Req 5: Node breakdown, guardrails & setup guide
-│   └── screenshots/                              # Workflow execution screenshot
-├── langsmith/
-│   ├── run_langsmith_sample.py                   # Req 6: 10-run LangSmith traced benchmark script
-│   ├── langsmith_sample_results.csv              # Per-JD latency, tokens, cost & gap counts
-│   ├── langsmith_sample_outputs.json             # Full structured JSON drafts for human audit
-│   ├── langsmith_summary.md                      # Req 6: Observability report for Chleo
-│   └── screenshots/                              # LangSmith run list & single-trace drill-down
-├── cost_estimation/
-│   ├── cost_analysis.md                          # Req 7: 4-bucket sourced cost/value & sensitivity
-│   └── timeline_estimate.md                      # Req 7: 14-week MVP -> Pilot -> Rollout roadmap
+capstone/
+├── README.md                                     # Unified Round 1 + Round 2 project overview
+├── requirements.txt                              # Python dependencies (Streamlit, LangChain, docx)
+├── .env.example                                  # Environment variable template (no real secrets)
+├── use_case_definition.md                        # Round 2: Locked scope, KPIs & red lines
+├── roi_risk_assessment.md                        # Round 2: 12/36-mo ROI, sensitivity & 8-risk matrix
+├── strategic_plan.md                             # Round 2: 14-week roadmap, Go/No-Go gates & GTM
 ├── feedback/
-│   └── round1_decision.md                        # Req 8: Post-review feedback log & KEEP/CHANGE gate
-├── requirements.txt                              # Python dependencies for LangSmith script
-├── .env.example                                  # Environment variable template (no secrets)
-└── README.md
+│   └── round1_decision.md                        # Round 1 instructor review & formal KEEP decision
+├── poc/                                          # Round 2: Hardened No-Code POC
+│   ├── poc_workflow.json                         # Loop-free 8-node n8n workflow (v3 hardened)
+│   ├── poc_documentation.md                      # Architecture, production limits & 4-min demo script
+│   └── poc_demo_recording.mp4                    # 2–5 minute end-to-end POC walkthrough
+├── mvp/                                          # Round 2: Working Python/Streamlit MVP
+│   ├── app.py                                    # Single-file Streamlit app + .docx export
+│   ├── eval_20.py                                # 20-JD held-out LangSmith evaluation script
+│   └── mvp_documentation.md                      # Setup, architecture, error handling & eval results
+├── compliance/                                   # Round 2: Regulatory Readiness Pack
+│   ├── eu_ai_act_compliance.md                   # Classification, Conformity Summary & Annex IV ToC
+│   └── gdpr_documentation.md                     # Data flow map, RoPA, short DPIA, Rights & Transfers
+├── presentation.[pdf/pptx]                       # Round 2: Final executive presentation deck
+├── data/                                         # Synthetic datasets (Round 1 + Round 2)
+│   ├── mobile_games_outplacement_synthetic.csv   # 90-row synthetic Tableau dataset
+│   ├── synthetic_cv_archive.csv                  # 46 verified facts across 3 fictional candidates
+│   ├── synthetic_jds.csv                         # 10 synthetic JDs (Round 1 POC & LangSmith)
+│   ├── heldout_test_jds_20.csv                   # 20 unseen held-out JDs (Round 2 MVP evaluation)
+│   └── data_documentation.md                     # Schema & synthetic benchmark calibration notes
+├── research/                                     # Round 1: Sector research, risks & 3 use cases
+├── dashboard/                                    # Round 1: Tableau workbook, screenshot & docs
+├── n8n/                                          # Round 1: Initial 6-node POC archive
+├── langsmith/                                    # Round 1: 10-run monitoring script & summary
+└── cost_estimation/                              # Round 1: Initial cost & timeline estimates
 ```
 
 ---
 
-## Round 1 Deliverables Checklist
+## Quickstart: Running the Working MVP & Evaluation
 
-- [x] **Requirement 1 — Sector Research & Data:** `research/sector_research.md` + 90-row synthetic Tableau dataset & 46-fact CV archive (`data/`)
-- [x] **Requirement 2 — Opportunity & Risk Mapping:** `research/opportunities_risks.md` (explicitly excluding EU AI Act High-Risk employer-side CV screening)
-- [x] **Requirement 3 — Use Case Proposals:** `research/use_cases.md` (3 use cases calibrated to a medium-sized agency)
-- [x] **Requirement 4 — Executive BI Dashboard:** `dashboard/dashboard.twbx` + `dashboard/dashboard_documentation.md`
-- [x] **Requirement 5 — n8n Proof of Concept:** `n8n/workflow.json` + `n8n/workflow_documentation.md`
-- [x] **Requirement 6 — LangSmith Monitoring Sample:** `langsmith/run_langsmith_sample.py` + 10-run trace report (`langsmith/langsmith_summary.md`)
-- [x] **Requirement 7 — Cost & Timeline Estimate:** `cost_estimation/cost_analysis.md` + `cost_estimation/timeline_estimate.md`
-- [x] **Requirement 8 — Packaging & Decision Gate:** `README.md`, `requirements.txt`, `.env.example`, and `feedback/round1_decision.md`
-
----
-
-## Quickstart: Reproducing the Technical Demos
-
-### 1. Run the LangSmith 10-Trace Monitoring Sample
+### 1. Install Dependencies & Configure Environment
 ```bash
-# Activate the Python environment used by the project
-conda activate bootcamp-env
-
-# Install dependencies into that same environment
+# From the repository root (with your virtual/conda environment active)
 python -m pip install -r requirements.txt
 
-# Configure API keys locally (never commit .env)
+# Copy environment template and add your local keys (NEVER commit .env)
 cp .env.example .env
-# Edit .env with your OPENAI_API_KEY and LANGSMITH_API_KEY
-
-# Execute all 10 synthetic JDs and regenerate LangSmith reports
-python langsmith/run_langsmith_sample.py
+# Edit .env to set OPENAI_API_KEY and LANGSMITH_API_KEY
 ```
 
-### 2. Import the n8n Proof of Concept
-1. Create a Google Spreadsheet with two tabs: `CV_Archive` (import `data/synthetic_cv_archive.csv`) and `Applications_Queue` (import `data/synthetic_jds.csv`).
-2. In n8n, go to **Menu -> Import from File** and import `n8n/workflow.json`.
-3. Connect your Google Sheets OAuth2 credentials and OpenAI API credential, select your spreadsheet in all three Google Sheets nodes, and add a new JD row to trigger a grounded draft. See `n8n/workflow_documentation.md` for full details.
-
-### 3. Run the Round 2 Streamlit MVP
+### 2. Launch the Streamlit MVP
 ```bash
-conda activate bootcamp-env
-python -m pip install -r requirements.txt
-python -m streamlit run mvp/app.py
+streamlit run mvp/app.py
 ```
+1. Select a synthetic candidate (`CAND-01`, `CAND-02`, or `CAND-03`) and a sample JD in the sidebar (or paste custom facts/JD).
+2. Click **Generate Evidence-Grounded CV Draft** to view live latency/cost metrics, cross-border **Language Alerts**, the **Side-by-Side Source Verification Table**, and **Identified Gaps**.
+3. Tick the **Human-in-the-Loop Sign-Off** checkbox to unlock and download the formatted **`.docx`** CV.
 
-The MVP reads the synthetic candidate archive and sample job descriptions from `data/`, and requires `OPENAI_API_KEY` and `LANGSMITH_API_KEY` in the local `.env` file.
+### 3. Run the 20-JD Held-Out Evaluation (LangSmith Traced)
+```bash
+python mvp/eval_20.py
+```
+Logs all 20 unseen synthetic JDs to LangSmith (`bridgestep-cv-tailoring-r2-eval20`) and outputs `mvp/eval_20_results.csv` for manual human auditing of *Expected Gaps Found*, *False Gaps Raised*, and *Fabricated Claims*.
 
 ---
 
-## Next Steps (Round 2 Preview)
-Pending instructor review and our `KEEP` / `CHANGE` confirmation in `feedback/round1_decision.md`, Round 2 will expand Use Case 1 into a full consulting package: a clickable Python/Streamlit MVP with `.docx` export and 20-case held-out evaluation, a 12/36-month ROI & 4-area risk register, EU AI Act + GDPR compliance documentation (including Art. 4 AI literacy and short DPIA), and a complete Go-To-Market & deployment plan.
+## Round 2 Deliverables Checklist
+
+- [x] `feedback/round1_decision.md` — Round 1 instructor review & formal `KEEP` decision
+- [x] `use_case_definition.md` — Tightened Use Case 1 scope, measurable KPIs & out-of-scope red lines
+- [x] `poc/poc_workflow.json` + `poc/poc_documentation.md` — Hardened loop-free n8n POC *(add 2–5 min recording)*
+- [x] `mvp/app.py` + `mvp/eval_20.py` + `mvp/mvp_documentation.md` — Working Streamlit `.docx` MVP & 20-JD eval
+- [x] `roi_risk_assessment.md` — 12/36-month ROI, break-even sensitivity & 8-risk 4-domain matrix
+- [x] `compliance/eu_ai_act_compliance.md` — Classification, Conformity Assessment Summary & Annex IV ToC
+- [x] `compliance/gdpr_documentation.md` — Data flow map, RoPA, short DPIA, Arts. 15–22 rights & transfers
+- [x] `strategic_plan.md` — 14-week deployment roadmap, Go/No-Go gates, comms plan & GTM model
+- [ ] `presentation.[pdf/pptx]` — Final executive presentation deck *(next step)*
