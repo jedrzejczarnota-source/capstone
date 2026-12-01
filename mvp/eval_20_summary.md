@@ -12,4 +12,6 @@
 
 ## Human Audit Status
 
-The scorecard retains three human-audit fields for expected-gap recall, false gaps, and fabricated claims. Those fields are not included in the automated telemetry results.
+The completed human audit found **19/20 (95.0%)** expected gaps and language alerts, including **13/14** skill gaps and **6/6** language alerts. It found **0** false gaps and **0** fabricated claims.
+
+The single missed gap was the Apple Arcade subscription-only title requirement in `HO-10`; manual trace review found no fabricated Apple Arcade experience. The audit also confirmed correct handling of the `HO-15` numeric threshold: seven verified years of LiveOps experience satisfied the five-year requirement.
