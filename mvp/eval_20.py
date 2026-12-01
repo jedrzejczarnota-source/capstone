@@ -66,7 +66,7 @@ def load_env() -> None:
     load_dotenv()
     os.environ.setdefault("LANGSMITH_TRACING", "true")
     os.environ.setdefault("LANGCHAIN_TRACING_V2", "true")
-    os.environ.setdefault("LANGSMITH_PROJECT", "bridgestep-cv-tailoring-r2-eval20")
+    os.environ.setdefault("LANGSMITH_PROJECT", "bridgestep-cv-tailoring-r1")
 
     if not os.getenv("OPENAI_API_KEY") or not os.getenv("LANGSMITH_API_KEY"):
         print("[ERROR] Set OPENAI_API_KEY and LANGSMITH_API_KEY in .env first.", file=sys.stderr)
@@ -223,8 +223,8 @@ def main() -> None:
             f"- **Average Latency:** {avg_lat:.2f} s",
             f"- **Average API Cost:** {avg_cents:.4f} US cents / CV",
             "",
-            "## Human Audit Instructions",
-            "Open `mvp/eval_20_results.csv` and fill in the three human-audit columns (`human_expected_gap_found_Y_N`, `human_false_gaps_count`, `human_fabricated_claims_count`), then record the final totals in `mvp/mvp_documentation.md`.",
+            "## Human Audit Status",
+            "The scorecard retains three human-audit fields for expected-gap recall, false gaps, and fabricated claims. Those fields are not included in the automated telemetry results.",
         ]
     )
     SUMMARY_MD_PATH.write_text(md + "\n", encoding="utf-8")

@@ -1,7 +1,6 @@
 # No-Code / Low-Code POC Documentation — BridgeStep CV Tailoring (Round 2)
 
 **Workflow File:** `poc/poc_workflow.json` *(loop-free DAG — v3 hardened)*  
-**Demo Recording:** `poc/poc_demo_recording.mp4` *(2–5 min end-to-end walkthrough)*  
 **Primary Use Case:** Evidence-Grounded CV Tailoring Assistant (Candidate-Side, Human-in-the-Loop)  
 **Data Scope:** 100% Synthetic (`data/synthetic_cv_archive.csv` and `data/synthetic_jds.csv`)
 
@@ -86,19 +85,3 @@ Google Sheets + n8n is ideal for a **discovery POC** because non-technical stake
    * Add **2–3 synthetic JD rows** to `Applications_Queue` (recommended mix: one standard DE/PL role, one with a hard language requirement such as `JD-03`, and one intentionally blank JD to demonstrate the error branch).
    * Click **Execute Workflow** (~25–35 seconds for 2–3 rows; ~2 minutes if running all 10 rows).
    * Verify every row updates cleanly with `tailored_cv_draft`, `evidence_citations`, `identified_gaps`, `language_alerts`, `CITATION INTEGRITY CHECK: PASS`, and `coach_review_status = Needs Coach Review`.
-
----
-
-## 5. 2–5 Minute Demo Recording Script
-
-Use this concise 4-minute structure when recording `poc/poc_demo_recording.mp4` *(load 2–3 test rows in `Applications_Queue` beforehand so live execution completes in ~30 seconds)*:
-
-* **0:00–0:35 — Business Hook & Synthetic Data Notice:** Show `Applications_Queue` and `CV_Archive` in Google Sheets. Recap BridgeStep's bottleneck (85-min manual tailoring vs. 48% error rate illustrated in our synthetic generic-AI benchmark) and confirm all data shown is 100% synthetic.
-* **0:35–1:30 — Loop-Free "Glass-Box" Workflow Walkthrough:** Switch to n8n and walk left-to-right across the 8 nodes—highlighting single-read `Get Verified CV Archive`, strict per-candidate isolation in `Bundle Facts & Guardrails`, the `Valid Input?` error branch (`Save Error Status`), anti-false-gap & language-alert prompting in `Draft Grounded CV`, and programmatic citation verification in `Parse & Validate Draft`.
-* **1:30–2:20 — Live Execution:** Trigger the workflow on 2–3 rows (including one language-alert role and one intentionally blank JD row). Show the workflow completing cleanly with green checkmarks across both the happy path and error branch.
-* **2:20–3:30 — Coach Output Audit in Sheets:** Return to `Applications_Queue`. Zoom in on:
-  1. `tailored_cv_draft` (`[FACT_ID | SOURCE_CV_VERSION]` citations, `CITATION INTEGRITY CHECK: PASS`, and `[HUMAN-IN-THE-LOOP NOTICE]`),
-  2. `language_alerts` isolating the cross-border language blocker,
-  3. `identified_gaps` showing zero fabricated claims, and
-  4. The blank row cleanly marked `Error — Coach Action Required` without stopping the batch.
-* **3:30–4:00 — Bridge to Round 2 MVP:** Summarize why Google Sheets stops at POC (no `.docx` export, no side-by-side verification UX, not GDPR-ready for real CVs) and transition to the Python/Streamlit MVP.
