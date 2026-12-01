@@ -96,6 +96,15 @@ python langsmith/run_langsmith_sample.py
 2. In n8n, go to **Menu -> Import from File** and import `n8n/workflow.json`.
 3. Connect your Google Sheets OAuth2 credentials and OpenAI API credential, select your spreadsheet in all three Google Sheets nodes, and add a new JD row to trigger a grounded draft. See `n8n/workflow_documentation.md` for full details.
 
+### 3. Run the Round 2 Streamlit MVP
+```bash
+conda activate bootcamp-env
+python -m pip install -r requirements.txt
+python -m streamlit run mvp/app.py
+```
+
+The MVP reads the synthetic candidate archive and sample job descriptions from `data/`, and requires `OPENAI_API_KEY` and `LANGSMITH_API_KEY` in the local `.env` file.
+
 ---
 
 ## Next Steps (Round 2 Preview)

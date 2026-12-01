@@ -1,3 +1,7 @@
-langchain-openai
-langsmith
-python-dotenv
+langchain-core>=0.3.0
+langchain-openai>=0.2.0
+langsmith>=0.1.120
+python-dotenv>=1.0.1
+streamlit>=1.38.0
+python-docx>=1.1.2
+pandas>=2.2.0
