@@ -32,6 +32,7 @@ APP_DIR = Path(__file__).resolve().parent
 REPO_ROOT = APP_DIR.parent
 CV_ARCHIVE_PATH = REPO_ROOT / "data" / "synthetic_cv_archive.csv"
 SAMPLE_JDS_PATH = REPO_ROOT / "data" / "synthetic_jds.csv"
+HELDOUT_JDS_PATH = REPO_ROOT / "data" / "heldout_test_jds_20.csv"
 
 MODEL_NAME = "gpt-4o-mini"
 TEMPERATURE = 0.15
@@ -292,7 +293,18 @@ def main() -> None:
         st.stop()
 
     cv_df = load_csv(CV_ARCHIVE_PATH)
-    jds_df = load_csv(SAMPLE_JDS_PATH)
+    sample_jds_df = load_csv(SAMPLE_JDS_PATH)
+    heldout_jds_df = load_csv(HELDOUT_JDS_PATH)
+
+    # Keep the original sample JDs and make the 20 held-out evaluation JDs
+    # available in the same selector. Either file may be absent without
+    # preventing the app from loading its remaining JD source.
+    jd_frames = [
+        frame
+        for frame in (sample_jds_df, heldout_jds_df)
+        if frame is not None and not frame.empty
+    ]
+    jds_df = pd.concat(jd_frames, ignore_index=True) if jd_frames else None
 
     if cv_df is None or cv_df.empty:
         st.error(f"Could not find synthetic CV archive at `{CV_ARCHIVE_PATH}`.")
